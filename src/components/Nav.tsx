@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import logo from '@/assets/logos/211-Wealth-primary-color-logo-svg.svg'
+import logo from '@/assets/logos/UR-Home-primary-black.svg'
 import { Button } from '@/components/ui/button';
 import { FiMenu } from "react-icons/fi";
 import { FiX } from "react-icons/fi";
@@ -24,7 +24,7 @@ const Nav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <nav className='relative px-4 py-2 shadow-md/10 md:px-8'>
+    <nav className='relative p-6 shadow-md/10 md:px-8'>
       <div className='flex items-center justify-between'>
         <div>
           {/* Logo */}
@@ -34,7 +34,7 @@ const Nav = () => {
               alt='211 Wealth Primary Color Logo'
               width={120}
               height={120}
-              className='w-24 md:w-30'
+              className='w-40 md:w-30'
             />
           </Link>
         </div>
@@ -63,7 +63,7 @@ const Nav = () => {
           aria-controls='mobile-menu'
           onClick={() => setIsMenuOpen((open) => !open)}
         >
-          {isMenuOpen ? <FiX /> : <FiMenu />}
+          {isMenuOpen ? <FiX className='size-6' /> : <FiMenu className='size-6' />}
         </Button>
       </div>
       {/* Mobile Menu */}

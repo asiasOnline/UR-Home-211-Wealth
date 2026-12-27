@@ -15,6 +15,9 @@ export const client = createClient({
  * Studio calls /api/revalidate (via a Sanity webhook), which revalidates the
  * document's `_type` tag. The hourly revalidate is a fallback in case a webhook
  * is missed.
+ *
+ * In development nothing is cached: the webhook can't reach localhost, so
+ * published changes show up on the next page refresh instead.
  */
 export async function sanityFetch<const QueryString extends string>({
   query,
@@ -26,6 +29,6 @@ export async function sanityFetch<const QueryString extends string>({
   tags: string[]
 }) {
   return client.fetch(query, params, {
-    next: { revalidate: 3600, tags },
+    next: { revalidate: process.env.NODE_ENV === "development" ? 0 : 3600, tags },
   })
 }

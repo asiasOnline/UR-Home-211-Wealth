@@ -53,6 +53,18 @@ export const cta = defineType({
   preview: { select: { title: "label", subtitle: "href" } },
 })
 
+export const callout = defineType({
+  name: "callout",
+  title: "Callout",
+  type: "object",
+  description: "Optional. A highlighted note. Leave it empty to hide it.",
+  fields: [
+    defineField({ name: "heading", title: "Heading", type: "string", validation: (rule) => rule.required() }),
+    defineField({ name: "content", title: "Content", type: "blockContent", validation: (rule) => rule.required() }),
+  ],
+  preview: { select: { title: "heading" } },
+})
+
 export const accessibleImage = defineType({
   name: "accessibleImage",
   title: "Image",

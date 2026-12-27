@@ -2,11 +2,11 @@
  * One-time import of the old Notion copy (scripts/notion-content.json) and the local
  * photos (src/assets/images) into Sanity's Home Page and Site Settings documents.
  *
- *   npm run content:import            # refuses if the Home Page already exists
- *   npm run content:import -- --force # overwrite it
+ *   pnpm content:import            # refuses if the Home Page already exists
+ *   pnpm content:import --force    # overwrite it
  *
  * Runs through `sanity exec --with-user-token`, so it writes as whoever is logged in
- * with `npx sanity login`; no API token is needed.
+ * with `pnpm exec sanity login`; no API token is needed.
  */
 import { randomUUID } from "node:crypto"
 import { createReadStream, readFileSync } from "node:fs"

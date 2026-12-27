@@ -29,6 +29,7 @@ export const homePage = defineType({
         defineField({ name: "subheading", title: "Subheading", type: "blockContent" }),
         defineField({ name: "primaryCta", title: "Primary button", type: "cta" }),
         defineField({ name: "secondaryCta", title: "Secondary button", type: "cta" }),
+        defineField({ name: "callout", title: "Callout", type: "callout" }),
         defineField({
           name: "images",
           title: "Photo grid",

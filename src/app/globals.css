@@ -58,10 +58,10 @@
   --card-foreground: oklch(0.2549 0.0334 13.48);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2549 0.0334 13.48);
-  --primary: oklch(0.5215 0.1117 131.01);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.5684 0.1318 46.18);
-  --secondary-foreground: oklch(0.9986 0.0066 106.52);
+  --primary: var(--color-brand-primary-green-700);
+  --primary-foreground: var(--color-brand-neutral-white);
+  --secondary: var(--color-brand-secondary-orange-600);
+  --secondary-foreground: var(--color-brand-neutral-white);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
@@ -143,6 +143,222 @@ html,
 body {
   margin: 0;
   width: 100%;
-  height: 100%;
   background-color: #FFFFFA;
+}
+html {
+  height: 100%;
+}
+/* min-height, not height: a fixed height would unstick the sticky utility bar after one screen */
+body {
+  min-height: 100%;
+}
+
+/* 211 Wealth / UR Home design tokens, exported from Figma 2026-12-27.
+   Paste below @import "tailwindcss" in globals.css. */
+
+@theme {
+  /* Colors */
+  --color-brand-neutral-white: #FFFFFA;
+  --color-brand-neutral-black: #311C1E;
+  --color-brand-primary-green-100: #E1EAD7;
+  --color-brand-primary-green-200: #C2D4AF;
+  --color-brand-primary-green-300: #A4BF86;
+  --color-brand-primary-green-400: #85A95E;
+  --color-brand-primary-green-500: #679436;
+  --color-brand-primary-green-600: #52762B;
+  --color-brand-primary-green-700: #3E5920;
+  --color-brand-primary-green-800: #293B16;
+  --color-brand-secondary-blue-100: #D6F3FF;
+  --color-brand-secondary-blue-200: #ACE8FF;
+  --color-brand-secondary-blue-300: #83DCFF;
+  --color-brand-secondary-blue-400: #59D1FF;
+  --color-brand-secondary-blue-500: #30C5FF;
+  --color-brand-secondary-blue-600: #269ECC;
+  --color-brand-secondary-blue-700: #1D7699;
+  --color-brand-secondary-blue-800: #134F66;
+  --color-brand-secondary-orange-100: #F9E2D6;
+  --color-brand-secondary-orange-200: #F3C6AE;
+  --color-brand-secondary-orange-300: #EDA985;
+  --color-brand-secondary-orange-400: #E78D5D;
+  --color-brand-secondary-orange-500: #E17034;
+  --color-brand-secondary-orange-600: #B45A2A;
+  --color-brand-secondary-orange-700: #87431F;
+  --color-brand-secondary-orange-800: #5A2D15;
+  --color-brand-neutral-grey-500: #EEEEE8;
+  --color-brand-neutral-grey-600: #A7A7A2;
+  --color-brand-neutral-grey-700: #777774;
+
+  /* Text sizes (px / 16). Names ending in -mobile are the small-screen styles. */
+  --text-display: 4rem; /* 64px */
+  --text-display--line-height: 1.2;
+  --text-display--font-weight: 700;
+  --text-h1: 2.5rem; /* 40px */
+  --text-h1--line-height: 1.2;
+  --text-h1--font-weight: 700;
+  --text-h2: 2rem; /* 32px */
+  --text-h2--line-height: 1.2;
+  --text-h2--font-weight: 700;
+  --text-h3: 1.5rem; /* 24px */
+  --text-h3--line-height: 1.2;
+  --text-h3--font-weight: 600;
+  --text-subheader: 1.5rem; /* 24px */
+  --text-subheader--line-height: 1.3;
+  --text-subheader--font-weight: 400;
+  --text-statistic: 3rem; /* 48px */
+  --text-statistic--line-height: 1.1;
+  --text-statistic--font-weight: 700;
+  --text-body-lg-bold: 1.25rem; /* 20px */
+  --text-body-lg-bold--line-height: 1.3;
+  --text-body-lg-bold--font-weight: 700;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-body-bold: 1rem; /* 16px */
+  --text-body-bold--line-height: 1.3;
+  --text-body-bold--font-weight: 700;
+  --text-body-sm: 0.875rem; /* 14px */
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm-bold: 0.875rem; /* 14px */
+  --text-body-sm-bold--line-height: 1.3;
+  --text-body-sm-bold--font-weight: 700;
+  --text-body-xs: 0.75rem; /* 12px */
+  --text-body-xs--line-height: 1.5;
+  --text-body-xs--font-weight: 400;
+  --text-display-mobile: 2.375rem; /* 38px */
+  --text-display-mobile--line-height: 1.15;
+  --text-display-mobile--font-weight: 700;
+  --text-h1-mobile: 1.875rem; /* 30px */
+  --text-h1-mobile--line-height: 1.2;
+  --text-h1-mobile--font-weight: 700;
+  --text-subheader-mobile: 1.125rem; /* 18px */
+  --text-subheader-mobile--line-height: 1.5;
+  --text-subheader-mobile--font-weight: 400;
+  --text-statistic-mobile: 2.5rem; /* 40px */
+  --text-statistic-mobile--line-height: 1.1;
+  --text-statistic-mobile--font-weight: 700;
+}
+
+/* Family names must match the @fontsource-variable imports at the top of this file. */
+@theme inline {
+  --font-heading: 'Aleo Variable', Georgia, serif;
+  --font-body: 'DM Sans Variable', "Trebuchet MS", sans-serif;
+}
+
+/* One class per Figma text style. Mobile size first, desktop size from lg (1024px). */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: var(--text-display-mobile);
+  line-height: var(--text-display-mobile--line-height);
+  font-weight: var(--text-display-mobile--font-weight);
+
+  @variant lg {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+  }
+}
+
+@utility type-h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1-mobile);
+  line-height: var(--text-h1-mobile--line-height);
+  font-weight: var(--text-h1-mobile--font-weight);
+
+  @variant lg {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+  }
+}
+
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1-mobile);
+  line-height: var(--text-h1-mobile--line-height);
+  font-weight: var(--text-h1-mobile--font-weight);
+
+  @variant lg {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+}
+
+@utility type-h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  font-weight: var(--text-h3--font-weight);
+}
+
+@utility type-subheader {
+  font-family: var(--font-body);
+  font-size: var(--text-subheader-mobile);
+  line-height: var(--text-subheader-mobile--line-height);
+  font-weight: var(--text-subheader-mobile--font-weight);
+
+  @variant lg {
+    font-size: var(--text-subheader);
+    line-height: var(--text-subheader--line-height);
+  }
+}
+
+@utility type-statistic {
+  font-family: var(--font-body);
+  font-size: var(--text-statistic-mobile);
+  line-height: var(--text-statistic-mobile--line-height);
+  font-weight: var(--text-statistic-mobile--font-weight);
+
+  @variant lg {
+    font-size: var(--text-statistic);
+    line-height: var(--text-statistic--line-height);
+  }
+}
+
+@utility type-body-lg-bold {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg-bold);
+  line-height: var(--text-body-lg-bold--line-height);
+  font-weight: var(--text-body-lg-bold--font-weight);
+}
+
+@utility type-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--text-body--font-weight);
+}
+
+@utility type-body-bold {
+  font-family: var(--font-body);
+  font-size: var(--text-body-bold);
+  line-height: var(--text-body-bold--line-height);
+  font-weight: var(--text-body-bold--font-weight);
+}
+
+@utility type-body-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  font-weight: var(--text-body-sm--font-weight);
+}
+
+@utility type-body-sm-bold {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm-bold);
+  line-height: var(--text-body-sm-bold--line-height);
+  font-weight: var(--text-body-sm-bold--font-weight);
+}
+
+@utility type-body-xs {
+  font-family: var(--font-body);
+  font-size: var(--text-body-xs);
+  line-height: var(--text-body-xs--line-height);
+  font-weight: var(--text-body-xs--font-weight);
+}
+
+/* Step numbers and event dates: 40px on every screen size. */
+@utility type-numeral {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  font-weight: var(--text-h1--font-weight);
 }

@@ -31,6 +31,12 @@ export type AccessibleImage = {
   alt: string;
 };
 
+export type Callout = {
+  _type: "callout";
+  heading: string;
+  content: BlockContent;
+};
+
 export type Cta = {
   _type: "cta";
   label: string;
@@ -67,6 +73,7 @@ export type HomePage = {
     subheading?: BlockContent;
     primaryCta?: Cta;
     secondaryCta?: Cta;
+    callout?: Callout;
     images?: Array<
       {
         _key: string;
@@ -152,6 +159,44 @@ export type SiteSettings = {
   _rev: string;
   title: string;
   copyright?: string;
+};
+
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -260,12 +305,15 @@ export type Slug = {
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | AccessibleImage
+  | Callout
   | Cta
   | BlockContent
   | HomePage
   | SanityImageCrop
   | SanityImageHotspot
   | SiteSettings
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -296,7 +344,7 @@ export type SITE_SETTINGS_QUERY_RESULT =
 
 // Source: src/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_id == "homePage"][0]{  hero {    heading,    subheading,    primaryCta,    secondaryCta,    images[] {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  mission {    heading,    body,    cta,    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  stats {    heading,    body,    cta,    asideHeading,    items[] { _key, value, label }  },  howWeHelp {    heading,    intro,    services[] { _key, title, subtitle, description, image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }} },    footer,    cta  },  qualifications {    heading,    cards[] { _key, icon, title, description },    checklistHeading,    checklist,    checklistCta,    footer,    footerCta  }}
+// Query: *[_id == "homePage"][0]{  hero {    heading,    subheading,    primaryCta,    secondaryCta,    callout,    images[] {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  mission {    heading,    body,    cta,    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  stats {    heading,    body,    cta,    asideHeading,    items[] { _key, value, label }  },  howWeHelp {    heading,    intro,    services[] { _key, title, subtitle, description, image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }} },    footer,    cta  },  qualifications {    heading,    cards[] { _key, icon, title, description },    checklistHeading,    checklist,    checklistCta,    footer,    footerCta  }}
 export type HOME_PAGE_QUERY_RESULT =
   | {
       hero: null;
@@ -311,6 +359,7 @@ export type HOME_PAGE_QUERY_RESULT =
         subheading: BlockContent | null;
         primaryCta: Cta | null;
         secondaryCta: Cta | null;
+        callout: Callout | null;
         images: Array<{
           alt: string;
           crop: SanityImageCrop | null;
@@ -406,7 +455,7 @@ export type HOME_PAGE_QUERY_RESULT =
 declare global {
   interface SanityQueries {
     '*[_id == "siteSettings"][0]{ title, copyright }': SITE_SETTINGS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  hero {\n    heading,\n    subheading,\n    primaryCta,\n    secondaryCta,\n    images[] {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  mission {\n    heading,\n    body,\n    cta,\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  stats {\n    heading,\n    body,\n    cta,\n    asideHeading,\n    items[] { _key, value, label }\n  },\n  howWeHelp {\n    heading,\n    intro,\n    services[] { _key, title, subtitle, description, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} },\n    footer,\n    cta\n  },\n  qualifications {\n    heading,\n    cards[] { _key, icon, title, description },\n    checklistHeading,\n    checklist,\n    checklistCta,\n    footer,\n    footerCta\n  }\n}': HOME_PAGE_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  hero {\n    heading,\n    subheading,\n    primaryCta,\n    secondaryCta,\n    callout,\n    images[] {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  mission {\n    heading,\n    body,\n    cta,\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  stats {\n    heading,\n    body,\n    cta,\n    asideHeading,\n    items[] { _key, value, label }\n  },\n  howWeHelp {\n    heading,\n    intro,\n    services[] { _key, title, subtitle, description, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} },\n    footer,\n    cta\n  },\n  qualifications {\n    heading,\n    cards[] { _key, icon, title, description },\n    checklistHeading,\n    checklist,\n    checklistCta,\n    footer,\n    footerCta\n  }\n}': HOME_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

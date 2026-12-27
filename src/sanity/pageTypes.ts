@@ -1,5 +1,5 @@
 // Convenience aliases for each home page section, derived from the generated query types.
-// Regenerate the source types with `npm run typegen` after changing a schema or query.
+// Regenerate the source types with `pnpm typegen` after changing a schema or query.
 import type { HOME_PAGE_QUERY_RESULT } from "./types"
 
 type HomePage = NonNullable<HOME_PAGE_QUERY_RESULT>

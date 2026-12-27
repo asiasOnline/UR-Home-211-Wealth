@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import UtilityBar from "@/components/UtilityBar"
 import Nav from "@/components/Nav"
 import { sanityFetch } from "@/sanity/client"
 import { SITE_SETTINGS_QUERY } from "@/sanity/queries"
@@ -19,6 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="overflow-x-hidden">
+        <UtilityBar />
         <Nav />
         {children}
       </body>

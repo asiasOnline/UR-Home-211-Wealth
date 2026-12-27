@@ -20,16 +20,18 @@
 
 - Fetch with `sanityFetch({ query, tags: ["<documentType>"] })` so publishing revalidates the page.
 - `homePage` and `siteSettings` are singletons (document ID = type name).
-- After changing a schema or a `defineQuery` query, run `npm run typegen` to regenerate `src/sanity/types.ts`. Section prop types in `src/sanity/pageTypes.ts` derive from it.
+- After changing a schema or a `defineQuery` query, run `pnpm typegen` to regenerate `src/sanity/types.ts`. Section prop types in `src/sanity/pageTypes.ts` derive from it.
 - Import icons from `@sanity/icons` subpaths (`@sanity/icons/Cog`); the root entry no longer exports them.
 
 ## Development
 
+This project uses pnpm. Don't use npm or yarn, and don't commit their lockfiles.
+
 ```
-npm run dev       # dev server at http://localhost:3000 (Studio at /studio)
-npm run build     # production build (needs NEXT_PUBLIC_SANITY_* env vars and content)
-npm run start     # serve the production build
-npm run typegen   # regenerate Sanity types
+pnpm dev          # dev server at http://localhost:3000 (Studio at /studio)
+pnpm build        # production build (needs NEXT_PUBLIC_SANITY_* env vars and content)
+pnpm start        # serve the production build
+pnpm typegen      # regenerate Sanity types
 ```
 
 ## Documentation
@@ -51,3 +53,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

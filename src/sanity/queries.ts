@@ -17,6 +17,7 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     subheading,
     primaryCta,
     secondaryCta,
+    callout,
     images[] ${image}
   },
   mission {
