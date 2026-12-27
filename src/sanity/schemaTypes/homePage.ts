@@ -11,8 +11,8 @@ export const homePage = defineType({
   icon: HomeIcon,
   groups: [
     { name: "hero", title: "Hero", default: true },
-    { name: "mission", title: "Mission" },
     { name: "stats", title: "Stats" },
+    { name: "mission", title: "Mission" },
     { name: "howWeHelp", title: "How We Help" },
     { name: "qualifications", title: "Qualifications" },
     { name: "support", title: "Support" },
@@ -63,12 +63,10 @@ export const homePage = defineType({
       fields: [
         heading(),
         defineField({ name: "body", title: "Text", type: "blockContent" }),
-        defineField({ name: "cta", title: "Button", type: "cta" }),
-        defineField({ name: "asideHeading", title: "Stat grid heading", type: "string" }),
         defineField({
           name: "items",
           title: "Stats",
-          description: "Shown as a 2×2 grid.",
+          description: "Up to four stats, shown side by side on desktop and stacked on mobile.",
           type: "array",
           of: [
             defineArrayMember({
@@ -76,12 +74,25 @@ export const homePage = defineType({
               type: "object",
               fields: [
                 defineField({ name: "value", title: "Number", type: "string", description: "e.g. 17,000+ or 1 In 8", validation: (rule) => rule.required() }),
+                heading("Header"),
                 defineField({ name: "label", title: "Description", type: "text", rows: 2, validation: (rule) => rule.required() }),
               ],
-              preview: { select: { title: "value", subtitle: "label" } },
+              preview: {
+                select: { value: "value", heading: "heading", label: "label" },
+                prepare: ({ value, heading, label }) => ({
+                  title: [value, heading].filter(Boolean).join(" – "),
+                  subtitle: label,
+                }),
+              },
             }),
           ],
-          validation: (rule) => rule.length(4),
+          validation: (rule) => rule.max(4),
+        }),
+        defineField({
+          name: "sources",
+          title: "Sources",
+          type: "blockContent",
+          description: "Where the numbers come from. Shown in small text at the bottom of the section.",
         }),
       ],
     }),

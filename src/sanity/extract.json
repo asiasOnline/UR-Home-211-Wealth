@@ -451,21 +451,6 @@
               },
               "optional": true
             },
-            "cta": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "inline",
-                "name": "cta"
-              },
-              "optional": true
-            },
-            "asideHeading": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "string"
-              },
-              "optional": true
-            },
             "items": {
               "type": "objectAttribute",
               "value": {
@@ -474,6 +459,13 @@
                   "type": "object",
                   "attributes": {
                     "value": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": false
+                    },
+                    "heading": {
                       "type": "objectAttribute",
                       "value": {
                         "type": "string"
@@ -507,6 +499,14 @@
                     }
                   }
                 }
+              },
+              "optional": true
+            },
+            "sources": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "blockContent"
               },
               "optional": true
             }

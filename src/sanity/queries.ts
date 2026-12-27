@@ -29,9 +29,8 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   stats {
     heading,
     body,
-    cta,
-    asideHeading,
-    items[] { _key, value, label }
+    items[] { _key, value, heading, label },
+    sources
   },
   howWeHelp {
     heading,

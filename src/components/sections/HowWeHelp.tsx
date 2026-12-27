@@ -5,7 +5,7 @@ import type { HowWeHelpData } from "@/sanity/pageTypes"
 
 const HowWeHelp = ({ data }: { data: HowWeHelpData }) => {
     return (
-        <section className="flex flex-col justify-center items-center my-40 py-16 border-t-20 border-b-20 border-[#E1EAD7]">
+        <section className="flex flex-col justify-center items-center my-40 py-16 border-t-20 border-b-20 border-brand-primary-green-100">
             <div className="max-w-xl">
                 <h2 className="text-3xl font-bold text-center pb-4">{data.heading}</h2>
                 <RichText value={data.intro} />

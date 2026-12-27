@@ -115,8 +115,6 @@ async function main() {
     stats: {
       heading: text("dfae2747800c"),
       body: paragraphs(text("c97c46fe0eed")),
-      cta: cta(text("f69bedf57a9b")),
-      asideHeading: text("e89bdc74c50e"),
       items: [
         ["d67aea8360b6", "df8cffe40f9c"],
         ["fb24ad64e537", "f3b22e46964f"],

@@ -89,14 +89,14 @@ export type HomePage = {
   stats?: {
     heading: string;
     body?: BlockContent;
-    cta?: Cta;
-    asideHeading?: string;
     items?: Array<{
       value: string;
+      heading: string;
       label: string;
       _type: "stat";
       _key: string;
     }>;
+    sources?: BlockContent;
   };
   howWeHelp?: {
     heading: string;
@@ -344,7 +344,7 @@ export type SITE_SETTINGS_QUERY_RESULT =
 
 // Source: src/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_id == "homePage"][0]{  hero {    heading,    subheading,    primaryCta,    secondaryCta,    callout,    images[] {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  mission {    heading,    body,    cta,    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  stats {    heading,    body,    cta,    asideHeading,    items[] { _key, value, label }  },  howWeHelp {    heading,    intro,    services[] { _key, title, subtitle, description, image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }} },    footer,    cta  },  qualifications {    heading,    cards[] { _key, icon, title, description },    checklistHeading,    checklist,    checklistCta,    footer,    footerCta  }}
+// Query: *[_id == "homePage"][0]{  hero {    heading,    subheading,    primaryCta,    secondaryCta,    callout,    images[] {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  mission {    heading,    body,    cta,    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  stats {    heading,    body,    items[] { _key, value, heading, label },    sources  },  howWeHelp {    heading,    intro,    services[] { _key, title, subtitle, description, image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }} },    footer,    cta  },  qualifications {    heading,    cards[] { _key, icon, title, description },    checklistHeading,    checklist,    checklistCta,    footer,    footerCta  }}
 export type HOME_PAGE_QUERY_RESULT =
   | {
       hero: null;
@@ -399,13 +399,13 @@ export type HOME_PAGE_QUERY_RESULT =
       stats: {
         heading: string;
         body: BlockContent | null;
-        cta: Cta | null;
-        asideHeading: string | null;
         items: Array<{
           _key: string;
           value: string;
+          heading: string;
           label: string;
         }> | null;
+        sources: BlockContent | null;
       } | null;
       howWeHelp: {
         heading: string;
@@ -455,7 +455,7 @@ export type HOME_PAGE_QUERY_RESULT =
 declare global {
   interface SanityQueries {
     '*[_id == "siteSettings"][0]{ title, copyright }': SITE_SETTINGS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  hero {\n    heading,\n    subheading,\n    primaryCta,\n    secondaryCta,\n    callout,\n    images[] {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  mission {\n    heading,\n    body,\n    cta,\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  stats {\n    heading,\n    body,\n    cta,\n    asideHeading,\n    items[] { _key, value, label }\n  },\n  howWeHelp {\n    heading,\n    intro,\n    services[] { _key, title, subtitle, description, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} },\n    footer,\n    cta\n  },\n  qualifications {\n    heading,\n    cards[] { _key, icon, title, description },\n    checklistHeading,\n    checklist,\n    checklistCta,\n    footer,\n    footerCta\n  }\n}': HOME_PAGE_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  hero {\n    heading,\n    subheading,\n    primaryCta,\n    secondaryCta,\n    callout,\n    images[] {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  mission {\n    heading,\n    body,\n    cta,\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  stats {\n    heading,\n    body,\n    items[] { _key, value, heading, label },\n    sources\n  },\n  howWeHelp {\n    heading,\n    intro,\n    services[] { _key, title, subtitle, description, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} },\n    footer,\n    cta\n  },\n  qualifications {\n    heading,\n    cards[] { _key, icon, title, description },\n    checklistHeading,\n    checklist,\n    checklistCta,\n    footer,\n    footerCta\n  }\n}': HOME_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
