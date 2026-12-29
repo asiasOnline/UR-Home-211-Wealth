@@ -40,7 +40,7 @@ const Nav = () => {
           </Link>
         </div>
         {/* Nav Link Container */}
-        <ul className='hidden items-center gap-8 md:flex'>
+        <ul className='hidden items-center gap-8 lg:flex'>
           {navLinks.map((link) => (
             <li key={link.name}>
               <Link href={link.path}
@@ -58,7 +58,7 @@ const Nav = () => {
         </ul>
         {/* Mobile Menu Button */}
         <Button
-          className='md:hidden'
+          className='lg:hidden'
           size="icon-lg"
           variant="ghost"
           aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -71,7 +71,7 @@ const Nav = () => {
       </div>
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <ul id='mobile-menu' className='flex flex-col gap-4 py-4 md:hidden'>
+        <ul id='mobile-menu' className='flex flex-col gap-4 py-4 lg:hidden'>
           {navLinks.map((link) => (
             <li key={link.name}>
               <Link href={link.path} className='block py-1' onClick={() => setIsMenuOpen(false)}>

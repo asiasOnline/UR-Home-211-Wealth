@@ -28,7 +28,7 @@ const QualificationCards = ({ cards }: { cards: QuestionCard[] }) => {
             <Card className="px-2 py-6 w-full max-w-96" key={_key}>
             <CardHeader>
                 <div className="flex justify-center">
-                    <div className="w-12 h-12 flex justify-center items-center bg-[#E1EAD7] rounded-full">
+                    <div className="w-12 h-12 flex justify-center items-center">
                     <Icon className="w-8 h-8"/>
                     </div>
                 </div>

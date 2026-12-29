@@ -35,7 +35,7 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   howWeHelp {
     heading,
     intro,
-    services[] { _key, title, subtitle, description, image ${image} },
+    services[] { _key, label, title, description, image ${image} },
     footer,
     cta
   },
