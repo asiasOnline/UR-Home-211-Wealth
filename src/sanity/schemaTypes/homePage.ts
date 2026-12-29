@@ -13,8 +13,8 @@ export const homePage = defineType({
     { name: "hero", title: "Hero", default: true },
     { name: "stats", title: "Stats" },
     { name: "howWeHelp", title: "How We Help" },
-    { name: "mission", title: "Mission" },
     { name: "qualifications", title: "Qualifications" },
+    { name: "mission", title: "Mission" },
     { name: "support", title: "Support" },
   ],
   fields: [
