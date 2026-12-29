@@ -15,8 +15,8 @@ export default async function HomePage() {
     <main>
       {page.hero && <Hero data={page.hero} />}
       {page.stats && <Stats data={page.stats} />}
-      {page.mission && <Mission data={page.mission} />}
       {page.howWeHelp && <HowWeHelp data={page.howWeHelp} />}
+      {page.mission && <Mission data={page.mission} />}
       {page.qualifications && <Qualifications data={page.qualifications} />}
     </main>
   )

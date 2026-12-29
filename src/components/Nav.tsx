@@ -14,9 +14,10 @@ interface NavLinkType {
 }
 
 const navLinks: NavLinkType[] = [
-  {name: 'Home', path: '/'},
+  {name: 'Services', path: '/services'},
+  {name: 'Refer a Client', path: '/services'},
+  {name: 'Ways to Support', path: '/support'},
   {name: 'About', path: '/about'},
-  {name: 'Programs', path: '/programs'},
   {name: 'Events', path: '/events'},
 ]
 
@@ -34,7 +35,7 @@ const Nav = () => {
               alt='211 Wealth Primary Color Logo'
               width={120}
               height={120}
-              className='w-40 md:w-30'
+              className='w-40'
             />
           </Link>
         </div>
@@ -42,14 +43,16 @@ const Nav = () => {
         <ul className='hidden items-center gap-8 md:flex'>
           {navLinks.map((link) => (
             <li key={link.name}>
-              <Link href={link.path}>
+              <Link href={link.path}
+                className='hover:underline'
+              >
                 {link.name}
               </Link>
             </li>
           ))}
           <li className='mx-4'>
             <Link href="/contact">
-              <Button variant={'secondary'} size={'xl'}>Contact Us</Button>
+              <Button variant={'secondary'} size={'xl'}>Get Help</Button>
             </Link>
           </li>
         </ul>
@@ -82,7 +85,7 @@ const Nav = () => {
                 className='w-full' 
                 variant={'secondary'} 
                 size={'lg'}>
-                Contact Us
+                Get Help
               </Button>
             </Link>
           </li>
