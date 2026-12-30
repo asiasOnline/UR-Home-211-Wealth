@@ -62,6 +62,113 @@ export type BlockContent = Array<{
   _key: string;
 }>;
 
+export type AboutPage = {
+  _id: string;
+  _type: "aboutPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  hero?: {
+    heading: string;
+    subheading?: BlockContent;
+    primaryCta?: Cta;
+    secondaryCta?: Cta;
+    image?: AccessibleImage;
+  };
+  missionVision?: {
+    mission?: {
+      heading: string;
+      description?: BlockContent;
+    };
+    vision?: {
+      heading: string;
+      description?: BlockContent;
+    };
+  };
+  howWeStarted?: {
+    image?: AccessibleImage;
+    heading: string;
+    subheading?: BlockContent;
+    body?: BlockContent;
+    callout?: {
+      quote?: string;
+      context?: BlockContent;
+    };
+  };
+  parentOrg?: {
+    heading: string;
+    body?: BlockContent;
+    items?: Array<{
+      heading: string;
+      description: string;
+      _type: "item";
+      _key: string;
+    }>;
+    cta?: Cta;
+  };
+  values?: {
+    heading: string;
+    body?: BlockContent;
+    items?: Array<{
+      heading: string;
+      description: string;
+      _type: "value";
+      _key: string;
+    }>;
+  };
+  workWith?: {
+    image?: AccessibleImage;
+    heading: string;
+    body?: BlockContent;
+    items?: Array<{
+      heading: string;
+      description: string;
+      _type: "item";
+      _key: string;
+    }>;
+  };
+  founders?: {
+    heading: string;
+    body?: BlockContent;
+    people?: Array<{
+      image?: AccessibleImage;
+      name: string;
+      title?: string;
+      bio?: string;
+      _type: "founder";
+      _key: string;
+    }>;
+  };
+  futureCommitment?: {
+    future?: {
+      heading: string;
+      now?: {
+        heading: string;
+        description?: string;
+      };
+      next?: {
+        heading: string;
+        description?: string;
+      };
+      later?: {
+        heading: string;
+        description?: string;
+      };
+    };
+    commitment?: {
+      heading: string;
+      description?: BlockContent;
+      items?: Array<{
+        heading: string;
+        description: string;
+        _type: "item";
+        _key: string;
+      }>;
+      cta?: Cta;
+    };
+  };
+};
+
 export type SanityFileAssetReference = {
   _ref: string;
   _type: "reference";
@@ -374,6 +481,7 @@ export type AllSanitySchemaTypes =
   | Callout
   | Cta
   | BlockContent
+  | AboutPage
   | SanityFileAssetReference
   | HomePage
   | SanityImageCrop
@@ -415,6 +523,24 @@ export type SITE_SETTINGS_QUERY_RESULT =
 export type HOME_PAGE_QUERY_RESULT =
   | {
       hero: null;
+      mission: null;
+      stats: null;
+      howWeHelp: null;
+      qualifications: null;
+      doToday: null;
+      support: null;
+      referralPartners: null;
+      socialFeed: null;
+    }
+  | {
+      hero: {
+        heading: string;
+        subheading: BlockContent | null;
+        primaryCta: Cta | null;
+        secondaryCta: Cta | null;
+        callout: null;
+        images: null;
+      } | null;
       mission: null;
       stats: null;
       howWeHelp: null;
@@ -603,11 +729,196 @@ export type HOME_PAGE_QUERY_RESULT =
     }
   | null;
 
+// Source: src/sanity/queries.ts
+// Variable: ABOUT_PAGE_QUERY
+// Query: *[_id == "aboutPage"][0]{  hero {    heading,    subheading,    primaryCta,    secondaryCta,    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  missionVision {    mission { heading, description },    vision { heading, description }  },  howWeStarted {    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }},    heading,    subheading,    body,    callout { quote, context }  },  parentOrg {    heading,    body,    items[] { _key, heading, description },    cta  },  values {    heading,    body,    items[] { _key, heading, description }  },  workWith {    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }},    heading,    body,    items[] { _key, heading, description }  },  founders {    heading,    body,    people[] { _key, name, title, bio, image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }} }  },  futureCommitment {    future {      heading,      now { heading, description },      next { heading, description },      later { heading, description }    },    commitment {      heading,      description,      items[] { _key, heading, description },      cta    }  }}
+export type ABOUT_PAGE_QUERY_RESULT =
+  | {
+      hero: null;
+      missionVision: null;
+      howWeStarted: null;
+      parentOrg: null;
+      values: null;
+      workWith: null;
+      founders: null;
+      futureCommitment: null;
+    }
+  | {
+      hero: {
+        heading: string;
+        subheading: BlockContent | null;
+        primaryCta: Cta | null;
+        secondaryCta: Cta | null;
+        image: null;
+      } | null;
+      missionVision: null;
+      howWeStarted: null;
+      parentOrg: null;
+      values: null;
+      workWith: null;
+      founders: null;
+      futureCommitment: null;
+    }
+  | {
+      hero: {
+        heading: string;
+        subheading: BlockContent | null;
+        primaryCta: Cta | null;
+        secondaryCta: Cta | null;
+        image: {
+          alt: string;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          asset: {
+            _id: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+              lqip: string | null;
+            } | null;
+          } | null;
+        } | null;
+      } | null;
+      missionVision: {
+        mission: {
+          heading: string;
+          description: BlockContent | null;
+        } | null;
+        vision: {
+          heading: string;
+          description: BlockContent | null;
+        } | null;
+      } | null;
+      howWeStarted: {
+        image: {
+          alt: string;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          asset: {
+            _id: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+              lqip: string | null;
+            } | null;
+          } | null;
+        } | null;
+        heading: string;
+        subheading: BlockContent | null;
+        body: BlockContent | null;
+        callout: {
+          quote: string | null;
+          context: BlockContent | null;
+        } | null;
+      } | null;
+      parentOrg: {
+        heading: string;
+        body: BlockContent | null;
+        items: Array<{
+          _key: string;
+          heading: string;
+          description: string;
+        }> | null;
+        cta: Cta | null;
+      } | null;
+      values: {
+        heading: string;
+        body: BlockContent | null;
+        items: Array<{
+          _key: string;
+          heading: string;
+          description: string;
+        }> | null;
+      } | null;
+      workWith: {
+        image: {
+          alt: string;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          asset: {
+            _id: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+              lqip: string | null;
+            } | null;
+          } | null;
+        } | null;
+        heading: string;
+        body: BlockContent | null;
+        items: Array<{
+          _key: string;
+          heading: string;
+          description: string;
+        }> | null;
+      } | null;
+      founders: {
+        heading: string;
+        body: BlockContent | null;
+        people: Array<{
+          _key: string;
+          name: string;
+          title: string | null;
+          bio: string | null;
+          image: {
+            alt: string;
+            crop: SanityImageCrop | null;
+            hotspot: SanityImageHotspot | null;
+            asset: {
+              _id: string;
+              metadata: {
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+                lqip: string | null;
+              } | null;
+            } | null;
+          } | null;
+        }> | null;
+      } | null;
+      futureCommitment: {
+        future: {
+          heading: string;
+          now: {
+            heading: string;
+            description: string | null;
+          } | null;
+          next: {
+            heading: string;
+            description: string | null;
+          } | null;
+          later: {
+            heading: string;
+            description: string | null;
+          } | null;
+        } | null;
+        commitment: {
+          heading: string;
+          description: BlockContent | null;
+          items: Array<{
+            _key: string;
+            heading: string;
+            description: string;
+          }> | null;
+          cta: Cta | null;
+        } | null;
+      } | null;
+    }
+  | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '*[_id == "siteSettings"][0]{ title, copyright }': SITE_SETTINGS_QUERY_RESULT;
     '*[_id == "homePage"][0]{\n  hero {\n    heading,\n    subheading,\n    primaryCta,\n    secondaryCta,\n    callout,\n    images[] {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  mission {\n    heading,\n    body,\n    values[] { _key, heading, description },\n    cta,\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  stats {\n    heading,\n    body,\n    items[] { _key, value, heading, label },\n    sources\n  },\n  howWeHelp {\n    heading,\n    intro,\n    services[] { _key, label, title, description, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} },\n    footer,\n    cta\n  },\n  qualifications {\n    heading,\n    cards[] { _key, icon, title, description },\n    checklistHeading,\n    checklist,\n    checklistCta,\n    steps[] { _key, heading, description },\n    footer,\n    footerCta\n  },\n  doToday {\n    heading,\n    pathways[] { _key, title, description, link }\n  },\n  support {\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n},\n    heading,\n    body,\n    ways[] { _key, heading, description },\n    footer,\n    cta,\n    link\n  },\n  referralPartners {\n    heading,\n    body,\n    items[] { _key, heading, description },\n    cta,\n    pdf { label, "url": file.asset->url }\n  },\n  socialFeed {\n    posts[] { _key, url, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} }\n  }\n}': HOME_PAGE_QUERY_RESULT;
+    '*[_id == "aboutPage"][0]{\n  hero {\n    heading,\n    subheading,\n    primaryCta,\n    secondaryCta,\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  missionVision {\n    mission { heading, description },\n    vision { heading, description }\n  },\n  howWeStarted {\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n},\n    heading,\n    subheading,\n    body,\n    callout { quote, context }\n  },\n  parentOrg {\n    heading,\n    body,\n    items[] { _key, heading, description },\n    cta\n  },\n  values {\n    heading,\n    body,\n    items[] { _key, heading, description }\n  },\n  workWith {\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n},\n    heading,\n    body,\n    items[] { _key, heading, description }\n  },\n  founders {\n    heading,\n    body,\n    people[] { _key, name, title, bio, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} }\n  },\n  futureCommitment {\n    future {\n      heading,\n      now { heading, description },\n      next { heading, description },\n      later { heading, description }\n    },\n    commitment {\n      heading,\n      description,\n      items[] { _key, heading, description },\n      cta\n    }\n  }\n}': ABOUT_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
