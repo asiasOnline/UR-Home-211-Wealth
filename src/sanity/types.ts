@@ -62,6 +62,13 @@ export type BlockContent = Array<{
   _key: string;
 }>;
 
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
 export type HomePage = {
   _id: string;
   _type: "homePage";
@@ -83,6 +90,12 @@ export type HomePage = {
   mission?: {
     heading: string;
     body?: BlockContent;
+    values?: Array<{
+      heading: string;
+      description: string;
+      _type: "value";
+      _key: string;
+    }>;
     cta?: Cta;
     image?: AccessibleImage;
   };
@@ -126,13 +139,65 @@ export type HomePage = {
     checklistHeading?: string;
     checklist?: Array<string>;
     checklistCta?: Cta;
+    steps?: Array<{
+      heading: string;
+      description: string;
+      _type: "step";
+      _key: string;
+    }>;
     footer?: BlockContent;
     footerCta?: Cta;
   };
+  doToday?: {
+    heading: string;
+    pathways?: Array<{
+      title: string;
+      description?: BlockContent;
+      link?: Cta;
+      _type: "pathway";
+      _key: string;
+    }>;
+  };
   support?: {
+    image?: AccessibleImage;
     heading: string;
     body?: BlockContent;
+    ways?: Array<{
+      heading: string;
+      description: string;
+      _type: "way";
+      _key: string;
+    }>;
+    footer?: BlockContent;
     cta?: Cta;
+    link?: Cta;
+  };
+  referralPartners?: {
+    heading: string;
+    body?: BlockContent;
+    items?: Array<{
+      heading: string;
+      description: string;
+      _type: "item";
+      _key: string;
+    }>;
+    cta?: Cta;
+    pdf?: {
+      label?: string;
+      file?: {
+        asset?: SanityFileAssetReference;
+        media?: unknown;
+        _type: "file";
+      };
+    };
+  };
+  socialFeed?: {
+    posts?: Array<{
+      image: AccessibleImage;
+      url?: string;
+      _type: "post";
+      _key: string;
+    }>;
   };
 };
 
@@ -309,6 +374,7 @@ export type AllSanitySchemaTypes =
   | Callout
   | Cta
   | BlockContent
+  | SanityFileAssetReference
   | HomePage
   | SanityImageCrop
   | SanityImageHotspot
@@ -345,7 +411,7 @@ export type SITE_SETTINGS_QUERY_RESULT =
 
 // Source: src/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_id == "homePage"][0]{  hero {    heading,    subheading,    primaryCta,    secondaryCta,    callout,    images[] {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  mission {    heading,    body,    cta,    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  stats {    heading,    body,    items[] { _key, value, heading, label },    sources  },  howWeHelp {    heading,    intro,    services[] { _key, label, title, description, image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }} },    footer,    cta  },  qualifications {    heading,    cards[] { _key, icon, title, description },    checklistHeading,    checklist,    checklistCta,    footer,    footerCta  }}
+// Query: *[_id == "homePage"][0]{  hero {    heading,    subheading,    primaryCta,    secondaryCta,    callout,    images[] {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  mission {    heading,    body,    values[] { _key, heading, description },    cta,    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }}  },  stats {    heading,    body,    items[] { _key, value, heading, label },    sources  },  howWeHelp {    heading,    intro,    services[] { _key, label, title, description, image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }} },    footer,    cta  },  qualifications {    heading,    cards[] { _key, icon, title, description },    checklistHeading,    checklist,    checklistCta,    steps[] { _key, heading, description },    footer,    footerCta  },  doToday {    heading,    pathways[] { _key, title, description, link }  },  support {    image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }},    heading,    body,    ways[] { _key, heading, description },    footer,    cta,    link  },  referralPartners {    heading,    body,    items[] { _key, heading, description },    cta,    pdf { label, "url": file.asset->url }  },  socialFeed {    posts[] { _key, url, image {  alt,  crop,  hotspot,  asset->{ _id, metadata { dimensions { width, height }, lqip } }} }  }}
 export type HOME_PAGE_QUERY_RESULT =
   | {
       hero: null;
@@ -353,6 +419,10 @@ export type HOME_PAGE_QUERY_RESULT =
       stats: null;
       howWeHelp: null;
       qualifications: null;
+      doToday: null;
+      support: null;
+      referralPartners: null;
+      socialFeed: null;
     }
   | {
       hero: {
@@ -380,6 +450,11 @@ export type HOME_PAGE_QUERY_RESULT =
       mission: {
         heading: string;
         body: BlockContent | null;
+        values: Array<{
+          _key: string;
+          heading: string;
+          description: string;
+        }> | null;
         cta: Cta | null;
         image: {
           alt: string;
@@ -446,8 +521,84 @@ export type HOME_PAGE_QUERY_RESULT =
         checklistHeading: string | null;
         checklist: Array<string> | null;
         checklistCta: Cta | null;
+        steps: Array<{
+          _key: string;
+          heading: string;
+          description: string;
+        }> | null;
         footer: BlockContent | null;
         footerCta: Cta | null;
+      } | null;
+      doToday: {
+        heading: string;
+        pathways: Array<{
+          _key: string;
+          title: string;
+          description: BlockContent | null;
+          link: Cta | null;
+        }> | null;
+      } | null;
+      support: {
+        image: {
+          alt: string;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
+          asset: {
+            _id: string;
+            metadata: {
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+              lqip: string | null;
+            } | null;
+          } | null;
+        } | null;
+        heading: string;
+        body: BlockContent | null;
+        ways: Array<{
+          _key: string;
+          heading: string;
+          description: string;
+        }> | null;
+        footer: BlockContent | null;
+        cta: Cta | null;
+        link: Cta | null;
+      } | null;
+      referralPartners: {
+        heading: string;
+        body: BlockContent | null;
+        items: Array<{
+          _key: string;
+          heading: string;
+          description: string;
+        }> | null;
+        cta: Cta | null;
+        pdf: {
+          label: string | null;
+          url: string | null;
+        } | null;
+      } | null;
+      socialFeed: {
+        posts: Array<{
+          _key: string;
+          url: string | null;
+          image: {
+            alt: string;
+            crop: SanityImageCrop | null;
+            hotspot: SanityImageHotspot | null;
+            asset: {
+              _id: string;
+              metadata: {
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+                lqip: string | null;
+              } | null;
+            } | null;
+          };
+        }> | null;
       } | null;
     }
   | null;
@@ -456,7 +607,7 @@ export type HOME_PAGE_QUERY_RESULT =
 declare global {
   interface SanityQueries {
     '*[_id == "siteSettings"][0]{ title, copyright }': SITE_SETTINGS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  hero {\n    heading,\n    subheading,\n    primaryCta,\n    secondaryCta,\n    callout,\n    images[] {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  mission {\n    heading,\n    body,\n    cta,\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  stats {\n    heading,\n    body,\n    items[] { _key, value, heading, label },\n    sources\n  },\n  howWeHelp {\n    heading,\n    intro,\n    services[] { _key, label, title, description, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} },\n    footer,\n    cta\n  },\n  qualifications {\n    heading,\n    cards[] { _key, icon, title, description },\n    checklistHeading,\n    checklist,\n    checklistCta,\n    footer,\n    footerCta\n  }\n}': HOME_PAGE_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  hero {\n    heading,\n    subheading,\n    primaryCta,\n    secondaryCta,\n    callout,\n    images[] {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  mission {\n    heading,\n    body,\n    values[] { _key, heading, description },\n    cta,\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n}\n  },\n  stats {\n    heading,\n    body,\n    items[] { _key, value, heading, label },\n    sources\n  },\n  howWeHelp {\n    heading,\n    intro,\n    services[] { _key, label, title, description, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} },\n    footer,\n    cta\n  },\n  qualifications {\n    heading,\n    cards[] { _key, icon, title, description },\n    checklistHeading,\n    checklist,\n    checklistCta,\n    steps[] { _key, heading, description },\n    footer,\n    footerCta\n  },\n  doToday {\n    heading,\n    pathways[] { _key, title, description, link }\n  },\n  support {\n    image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n},\n    heading,\n    body,\n    ways[] { _key, heading, description },\n    footer,\n    cta,\n    link\n  },\n  referralPartners {\n    heading,\n    body,\n    items[] { _key, heading, description },\n    cta,\n    pdf { label, "url": file.asset->url }\n  },\n  socialFeed {\n    posts[] { _key, url, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, metadata { dimensions { width, height }, lqip } }\n} }\n  }\n}': HOME_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

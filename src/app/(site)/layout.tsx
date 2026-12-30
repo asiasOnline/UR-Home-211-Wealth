@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import UtilityBar from "@/components/UtilityBar"
 import Nav from "@/components/Nav"
+import Footer from "@/components/Footer"
 import { sanityFetch } from "@/sanity/client"
 import { SITE_SETTINGS_QUERY } from "@/sanity/queries"
 import "../globals.css"
@@ -23,6 +24,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <UtilityBar />
         <Nav />
         {children}
+        <Footer />
       </body>
     </html>
   )

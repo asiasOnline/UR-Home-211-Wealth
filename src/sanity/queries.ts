@@ -23,6 +23,7 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   mission {
     heading,
     body,
+    values[] { _key, heading, description },
     cta,
     image ${image}
   },
@@ -45,7 +46,31 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     checklistHeading,
     checklist,
     checklistCta,
+    steps[] { _key, heading, description },
     footer,
     footerCta
+  },
+  doToday {
+    heading,
+    pathways[] { _key, title, description, link }
+  },
+  support {
+    image ${image},
+    heading,
+    body,
+    ways[] { _key, heading, description },
+    footer,
+    cta,
+    link
+  },
+  referralPartners {
+    heading,
+    body,
+    items[] { _key, heading, description },
+    cta,
+    pdf { label, "url": file.asset->url }
+  },
+  socialFeed {
+    posts[] { _key, url, image ${image} }
   }
 }`)

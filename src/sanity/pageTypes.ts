@@ -9,3 +9,7 @@ export type MissionData = NonNullable<HomePage["mission"]>
 export type StatsData = NonNullable<HomePage["stats"]>
 export type HowWeHelpData = NonNullable<HomePage["howWeHelp"]>
 export type QualificationsData = NonNullable<HomePage["qualifications"]>
+export type DoTodayData = NonNullable<HomePage["doToday"]>
+export type SupportData = NonNullable<HomePage["support"]>
+export type ReferralPartnersData = NonNullable<HomePage["referralPartners"]>
+export type SocialFeedData = NonNullable<HomePage["socialFeed"]>
