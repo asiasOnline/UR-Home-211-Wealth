@@ -147,6 +147,8 @@ body {
 }
 html {
   height: 100%;
+  /* Keeps in-page links (e.g. /about#founders) from landing under the sticky utility bar and nav */
+  scroll-padding-top: 9.5rem;
 }
 /* min-height, not height: a fixed height would unstick the sticky utility bar after one screen */
 body {

@@ -74,3 +74,60 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     posts[] { _key, url, image ${image} }
   }
 }`)
+
+export const ABOUT_PAGE_QUERY = defineQuery(`*[_id == "aboutPage"][0]{
+  hero {
+    heading,
+    subheading,
+    primaryCta,
+    secondaryCta,
+    image ${image}
+  },
+  missionVision {
+    mission { heading, description },
+    vision { heading, description }
+  },
+  howWeStarted {
+    image ${image},
+    heading,
+    subheading,
+    body,
+    callout { quote, context }
+  },
+  parentOrg {
+    heading,
+    body,
+    items[] { _key, heading, description },
+    cta
+  },
+  values {
+    heading,
+    body,
+    items[] { _key, heading, description }
+  },
+  workWith {
+    image ${image},
+    heading,
+    body,
+    items[] { _key, heading, description }
+  },
+  founders {
+    heading,
+    body,
+    people[] { _key, name, title, bio, image ${image} }
+  },
+  futureCommitment {
+    future {
+      heading,
+      now { heading, description },
+      next { heading, description },
+      later { heading, description }
+    },
+    commitment {
+      heading,
+      description,
+      items[] { _key, heading, description },
+      cta
+    }
+  }
+}`)

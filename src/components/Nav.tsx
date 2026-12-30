@@ -25,7 +25,7 @@ const Nav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <nav className='relative p-6 shadow-md/10 md:px-8'>
+    <nav className='sticky top-11 z-40 bg-brand-neutral-white p-6 shadow-md/10 md:px-8'>
       <div className='flex items-center justify-between'>
         <div>
           {/* Logo */}
@@ -33,9 +33,8 @@ const Nav = () => {
             <Image 
               src={logo} 
               alt='211 Wealth Primary Color Logo'
-              width={120}
-              height={120}
-              className='w-40'
+              loading='eager'
+              className='w-40 h-auto'
             />
           </Link>
         </div>
@@ -71,7 +70,7 @@ const Nav = () => {
       </div>
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <ul id='mobile-menu' className='flex flex-col gap-4 py-4 lg:hidden'>
+        <ul id='mobile-menu' className='flex max-h-[calc(100dvh-8.75rem)] flex-col gap-4 overflow-y-auto py-4 lg:hidden'>
           {navLinks.map((link) => (
             <li key={link.name}>
               <Link href={link.path} className='block py-1' onClick={() => setIsMenuOpen(false)}>
