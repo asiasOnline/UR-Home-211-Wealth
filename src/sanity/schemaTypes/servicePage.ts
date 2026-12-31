@@ -23,10 +23,10 @@ export const servicePage = defineType({
             fields: [
                 heading(),
                 defineField({ name: "subheading", title: "Subheading", type: "blockContent" }),
-                defineField({ name: "primaryCta", title: "Primary button", type: "cta" }),
                 defineField({ name: "secondaryCta", title: "Secondary button", type: "cta" }),
                 defineField({ name: "image", title: "Photo", type: "accessibleImage" }),
             ]
-        })
-    ]
+        }),
+    ],
+    preview: { prepare: () => ({ title: "Service Page" }) },
 })

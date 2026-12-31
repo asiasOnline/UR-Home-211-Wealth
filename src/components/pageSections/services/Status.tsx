@@ -1,0 +1,1 @@
+import RichText from "@/components/sanity/RichText"

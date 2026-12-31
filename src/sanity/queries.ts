@@ -131,3 +131,12 @@ export const ABOUT_PAGE_QUERY = defineQuery(`*[_id == "aboutPage"][0]{
     }
   }
 }`)
+
+export const SERVICE_PAGE_QUERY = defineQuery(`*[_id == "servicePage"][0]{
+  hero {
+    heading,
+    subheading,
+    secondaryCta,
+    image ${image}
+  }
+}`)

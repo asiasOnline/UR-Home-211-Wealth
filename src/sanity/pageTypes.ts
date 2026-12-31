@@ -1,6 +1,6 @@
 // Convenience aliases for each page section, derived from the generated query types.
 // Regenerate the source types with `pnpm typegen` after changing a schema or query.
-import type { ABOUT_PAGE_QUERY_RESULT, HOME_PAGE_QUERY_RESULT } from "./types"
+import type { ABOUT_PAGE_QUERY_RESULT, HOME_PAGE_QUERY_RESULT, SERVICE_PAGE_QUERY_RESULT, } from "./types"
 
 type HomePage = NonNullable<HOME_PAGE_QUERY_RESULT>
 
@@ -24,3 +24,7 @@ export type ValuesData = NonNullable<AboutPage["values"]>
 export type WorkWithData = NonNullable<AboutPage["workWith"]>
 export type FoundersData = NonNullable<AboutPage["founders"]>
 export type FutureCommitmentData = NonNullable<AboutPage["futureCommitment"]>
+
+type ServicePage = NonNullable<SERVICE_PAGE_QUERY_RESULT>
+
+export type ServiceHeroData = NonNullable<ServicePage["hero"]>
